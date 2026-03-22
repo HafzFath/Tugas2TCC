@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+  <div class="background-anim"></div>
+  
+  <header>
+    <div class="logo">
+      <ion-icon name="journal-outline"></ion-icon>
+      <h1>My Notes</h1>
+    </div>
+    <button class="btn-primary" id="openAddModalBtn">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <span>Buat Catatan</span>
+    </button>
+  </header>
+
+  <main>
+    <div class="notes-grid" id="notesContainer">
+      <!-- Notes cards will be injected here by JS -->
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal-content glass-panel">
+      <h2 id="modalTitle">Tambah Catatan</h2>
+      <form id="noteForm">
+        <input type="hidden" id="noteId">
+        
+        <div class="input-group">
+          <label for="judul">Judul</label>
+          <input type="text" id="judul" placeholder="Ketik judul catatan..." required>
+        </div>
+        
+        <div class="input-group">
+          <label for="isi">Isi Catatan</label>
+          <textarea id="isi" rows="6" placeholder="Tulis sesuatu yang penting..." required></textarea>
+        </div>
+        
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="closeModalBtn">Batal</button>
+          <button type="submit" class="btn-primary">
+            <ion-icon name="save-outline"></ion-icon>
+            <span id="saveBtnText">Simpan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
